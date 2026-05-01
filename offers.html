@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Morning Bites || Exclusive Offers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .spotlightcard {
+      display: flex;
+      align-items: center;
+      background:  #fff5ec;
+      border-radius: 36px;
+      padding: 2rem 2.5rem;
+      border: 1px solid #f0d9c8;
+    }
+    .spotlightimg img {
+      border-radius: 28px;
+    }
+    /* شريط "Limited time" الصغير */
+    .limit{
+      display: inline-block;
+      background: #fff0e0;
+      color: #c17b3a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 40px;
+      border: 1px solid #f0d9c8;
+    }
+    /* اسم العرض المميز */
+    .spotlightinfo h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2c241a;
+    }
+    .old-price {
+      font-size: 1rem;
+      text-decoration: line-through;
+      color: #bbb;
+    }
+    .new-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #c17b3a;
+    }
+
+    /* وصف العرض */
+    .spdesc {
+      font-size: 0.88rem;
+      color: #6f5540;
+      line-height: 1.6;
+    }
+
+    /* زرار Order Now في الـ spotlight */
+    .special-order {
+      background: #c17b3a;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .special-order:hover {
+      background: #a66227;
+    }
+
+    /* كرت عرض واحد */
+    .cardd {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #f0e2d4;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .cardd:hover {
+      box-shadow:  rgba(0,0,0,0.1);
+    }
+    /* محتوى كرت العرض */
+    .content {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+
+    }
+
+    /* اسم العرض */
+    .title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2c241a;
+    }
+
+    /* وصف العرض */
+    .des {
+      font-size: 0.8rem;
+      color: #876e55;
+    }
+
+    /* شريط نسبة الخصم */
+    .discount2 {
+      display: inline-block;
+      background: #fff0e0;
+      color: #c17b3a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 40px;
+      border: 1px solid #f0d9c8;
+    }
+
+    /* ---- اسم القائمة---- */
+    .title2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #2c241a;
+    }
+    /* كرت صنف مخفّض */
+    .item {
+      background: white;
+      border: 1px solid #f0e2d4;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .itemold {
+      font-size: 0.8rem;
+      color: #bbb;
+      text-decoration: line-through;
+    }
+    .itemnew {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #c17b3a;
+    }
+    /* dark mode للـ offers page */
+    body.dark .spotlightcard { background: linear-gradient(135deg, #1a1008, #120c04); border-color: #2e2018; }
+    body.dark .spotlightinfo h2 { color: #f0e6da; }
+    body.dark .cardd { background: #1e1e1e; border-color: #2e2018; }
+    body.dark .title { color: #f0e6da; }
+    body.dark .des { color: #a07850; }
+    body.dark .item { background: #1e1e1e; border-color: #2e2018; }
+    body.dark .limit { background: #2a1a0a; border-color: #3e2a18; }
+  </style>
+</head>
+
+<body>
+<div class="fullbody">
+  <header class="header">
+    <div class="logo">
+      <span onclick="openMenu()" class="menu-btn"><i class="fa-solid fa-bars"></i></span>
+      <!-- صورة اللوجو — Image Map بتخليها link ترجع للـ Home -->
+      <div class="logolink">
+    
+       <a href="index.html" >
+            <img src="images/logo.jpeg" alt="Morning Bites Logo"  >
+       </a>
+      </div>
+      <div class="header2">
+        <a href="profile.html" class="profileicon" title="My Profile">
+          <i class="fa-solid fa-user"></i>
+        </a>
+        <button class="theme"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sidebar" id="navOverlay">
+    <div class="nav">
+      <button class="close" id="closeNavBtn"><i class="fa-solid fa-xmark"></i></button>
+      <h4>Explore Morning Bites</h4>
+      <ul class="navlinks">
+        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="menu.html"><i class="fa-solid fa-utensils"></i> Menu</a></li>
+        <li><a href="reservation.html"><i class="fa-solid fa-calendar-check"></i> Reservation</a></li>
+        <li><a href="#"><i class="fa-solid fa-motorcycle"></i> Delivery</a></li>
+        <li><a href="#"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+        <li><a href="offers.html"><i class="fa-solid fa-tag"></i> Offers</a></li>
+        <li><a href="#"><i class="fa-solid fa-images"></i> Gallery</a></li>
+        <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="banner">
+    <h1><i class="fa-solid fa-percent"></i> Our Offers</h1>
+    <p>Good food is even better with great offers!<br>Check out our special deals made to brighten your mornings.</p>
+  </div>
+  <main>
+
+    <section class="spotlightcard">
+      <div class="spotlightinfo">
+        <div class="limit">✨ Limited time · Fan favorite ✨</div>
+        <h2>Sunrise Delight Bowl</h2>
+        <div class="price">
+          <span class="old-price">150 EGP</span>
+          <span class="new-price">75 EGP</span>
+        </div>
+        <div class="spdesc">
+          Blackberries and raspberries garnish a slice of cheesecake on a plate.<br>
+          <strong>Not on our regular menu — yet!</strong> If you love it, we'll add it permanently.<br>
+          50% OFF intro offer!
+        </div>
+        <a href="delivery.html">
+        <button class="order-now-btn">
+          <i class="fa-solid fa-bag-shopping"></i> Order Now
+        </button>
+        </a>
+      </div>
+      <div class="spotlightimg">
+        <img src="images/sunrise.jpeg" alt="Sunrise Delight Bowl">
+      </div>
+    </section>
+
+    <section class="offers">
+      <div class="cardd">
+        <div class="cardimg"><img src="images/offer 1.jpeg" alt="early bird"></div>
+        <div class="content">
+          <div class="title"><i class="fa-solid fa-sun"></i> Early Bird Offer</div>
+          <div class="des">Monday to Friday · before 10 AM</div>
+          <span class="discount2"><i class="fa-solid fa-percent"></i> 20% OFF on all orders</span>
+          <button class="orderbtn core-order"><i class="fa-solid fa-cart-plus"></i> Order Now</button>
+        </div>
+      </div>
+      <div class="cardd">
+        <div class="cardimg"><img src="images/buddy offer.jpeg" alt="breakfast buddy"></div>
+        <div class="content">
+          <div class="title"><i class="fa-solid fa-user-group"></i> Breakfast Buddy</div>
+          <div class="des">Buy 1 breakfast meal · get 1 in half price (weekends)</div>
+          <span class="discount2"><i class="fa-solid fa-tags"></i> BOGO Half Price</span>
+          <button class="orderbtn core-order"><i class="fa-solid fa-cart-plus"></i> Order Now</button>
+        </div>
+      </div>
+      <div class="cardd">
+        <div class="cardimg"><img src="images/salad.jpeg" alt="healthy happy"></div>
+        <div class="content">
+          <div class="title"><i class="fa-solid fa-leaf"></i> Healthy &amp; Happy</div>
+          <div class="des">15% off all healthy bowls &amp; salads, every day</div>
+          <span class="discount2"><i class="fa-solid fa-percent"></i> 15% OFF</span>
+          <button class="orderbtn core-order"><i class="fa-solid fa-cart-plus"></i> Order Now</button>
+        </div>
+      </div>
+      <div class="cardd">
+        <div class="cardimg"><img src="images/offer 4.jpeg" alt="coffee on us"></div>
+        <div class="content">
+          <div class="title"><i class="fa-solid fa-mug-hot"></i> Coffee on Us</div>
+          <div class="des">Free coffee with any sandwich or wrap</div>
+          <span class="discount2"><i class="fa-solid fa-gift"></i> FREE Coffee</span>
+          <button class="orderbtn core-order"><i class="fa-solid fa-cart-plus"></i> Order Now</button>
+        </div>
+      </div>
+    </section>
+
+   
+    <section class="discount">
+      <div class="title2"><i class="fa-solid fa-fire"></i> Special discounted bites</div>
+      <div class="menu-picks">
+        <div class="item">
+          <div class="title">Croissant</div>
+          <div class="pricing">
+            <span class="itemold">45 EGP</span>
+            <span class="itemnew">31.5 EGP</span>
+            <span class="discount2">-30%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+        <div class="item">
+          <div class="title">Chocolate Croissant</div>
+          <div class="pricing">
+            <span class="itemold">55 EGP</span>
+            <span class="itemnew">41.25 EGP</span>
+            <span class="discount2">-25%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+        <div class="item">
+          <div class="title">Egg &amp; Cheese Sandwich</div>
+          <div class="pricing">
+            <span class="itemold">45 EGP</span>
+            <span class="itemnew">27 EGP</span>
+            <span class="discount2">-40%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+        <div class="item">
+          <div class="title">Smoked Turkey Sandwich</div>
+          <div class="pricing">
+            <span class="itemold">95 EGP</span>
+            <span class="itemnew">76 EGP</span>
+            <span class="discount2">-20%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+        <div class="item">
+          <div class="title">Café Latte</div>
+          <div class="pricing">
+            <span class="itemold">55 EGP</span>
+            <span class="itemnew">41.25 EGP</span>
+            <span class="discount2">-25%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+        <div class="item">
+          <div class="title">Fresh Orange Juice</div>
+          <div class="pricing">
+            <span class="itemold">40 EGP</span>
+            <span class="itemnew">30 EGP</span>
+            <span class="discount2">-25%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+        <div class="item">
+          <div class="title">Waffles</div>
+          <div class="pricing">
+            <span class="itemold">75 EGP</span>
+            <span class="itemnew">56.25 EGP</span>
+            <span class="discount2">-25%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+        <div class="item">
+          <div class="title">Pancakes</div>
+          <div class="pricing">
+            <span class="itemold">65 EGP</span>
+            <span class="itemnew">52 EGP</span>
+            <span class="discount2">-20%</span>
+          </div>
+          <button class="orderbtn core-order">Order Now</button>
+        </div>
+      </div>
+    </section>
+    <p style="font-size:0.7rem; text-align:center; margin-top:1rem; color:#b18f72;">
+      <i class="fa-solid fa-circle-exclamation"></i> *Offers cannot be combined with other promotions.
+    </p>
+  </main>
+  <footer class="footer">
+    <i class="fa-solid fa-mug-hot"></i> © 2026 Morning Bites - All Rights Reserved
+  </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
